@@ -13,7 +13,7 @@ app.post('/contact', (req, res) => {
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
-  const website = (req.body.message || '').trim();
+  const website = (req.body.website || '').trim();
 
   if (!name || !email || !message) {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
@@ -23,6 +23,9 @@ app.post('/contact', (req, res) => {
   if (!startedAt || Date.now() - startedAt < 3000) {
       return res.send({ok: true})
       }
+  if (website) {
+    return res.json({ok: true})
+  }
   sendToSupport({ name, email, message });
   res.json({ ok: true });
 });
