@@ -132,7 +132,7 @@ img {
   background: rgba(255, 255, 255, 0.1);
 }
 
-honeypot__wrapper {
+.honeypot__wrapper {
   position: absolute;
   left: -9999px;
   opacity: 0;
